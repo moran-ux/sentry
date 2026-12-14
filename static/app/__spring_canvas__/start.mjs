@@ -1,7 +1,6 @@
 const port = process.env.PORT || '7999';
 Object.assign(process.env, {
   SENTRY_UI_DEV_ONLY: '1',
-  SENTRY_UI_HOT_RELOAD: '1',
   SENTRY_WEBPACK_PROXY_PORT: port,
   SENTRY_WEBPACK_PROXY_HOST: '127.0.0.1',
 });
@@ -15,6 +14,7 @@ const {content} = await loadConfig({cwd: root});
 const cfg = {...content};
 cfg.server = {...cfg.server};
 delete cfg.server.https;
+cfg.dev = {...cfg.dev, hmr: false, liveReload: false};
 cfg.plugins = (cfg.plugins || []).filter(p => !(p && /ssl/i.test(p.name || '')));
 const rsbuild = await createRsbuild({cwd: root, config: cfg});
 await rsbuild.startDevServer();
